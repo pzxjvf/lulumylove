@@ -770,6 +770,11 @@
             <div class="icon">🏆</div>
             <span>Conquistas</span>
         </div>
+
+        <div class="card card-special" onclick="openPage('financas.html')">
+            <div class="icon">💰</div>
+            <span>Meu Dinheiro</span>
+        </div>
     </div>
 </div>
 
@@ -821,6 +826,20 @@
    Ordem: o item 0 é sempre o mais novo.
    ========================================================= */
 const PATCHES = [
+  {
+    id: "v2.21.0",
+    date: "07 de Dezembro de 2026",
+    title: "Meu Dinheiro: as suas economias numa tela só 💰",
+    latest: true,
+    items: [
+      { type: "feat", text: "💰 Nova aba 'Meu Dinheiro': as suas economias numa tela só — entradas, gastos, saldo e investimentos, mês a mês." },
+      { type: "feat", text: "📊 Resumo do mês: Entradas, Gastos, Saldo e quanto foi investido, tudo num cartãozinho." },
+      { type: "feat", text: "🍩 Gastos por categoria (com a meta, quando a planilha tiver) e as formas de pagamento, do maior pro menor." },
+      { type: "feat", text: "🔎 Os detalhes em listas: Fixos, Gastos do mês e Cartão de crédito, com as parcelas de cada compra." },
+      { type: "feat", text: "🗓️ Panorama anual e Investimentos (reserva, renda fixa e renda variável) pra acompanhar o ano inteiro." },
+      { type: "update", text: "🔐 Os valores vêm direto da sua planilha financeira e ficam gravados por aqui. Quando quiser atualizar, é só mandar a planilha nova. 💜" }
+    ]
+  },
   {
     id: "v2.20.0",
     date: "06 de Dezembro de 2026",

@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#742b91">
+  <title>Meu Dinheiro 💰</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --plum: #54236e;
+      --pink: #d64f87;
+      --lilac: #a86dd0;
+      --ink: #46304f;
+      --muted: #806d84;
+      --line: #eadced;
+      --verde: #2f9e6e;
+      --vermelho: #d64f5f;
+      font-family: "Nunito", sans-serif;
+      color: var(--ink);
+      background: #fff8fc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 12% 0%, #ffe5ef 0, transparent 34rem),
+        radial-gradient(ellipse at 100% 30%, #eee0ff 0, transparent 32rem),
+        linear-gradient(145deg, #fff9f2, #fff6fc 55%, #f5efff);
+    }
+    button { font: inherit; cursor: pointer; }
+    .page { width: min(1120px, 100%); margin: auto; padding: 22px 26px 48px; }
+    .topline { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .back {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 58px; padding: 8px 16px;
+      border: 1px solid #e9d8ee; border-radius: 999px; color: var(--plum);
+      background: #ffffffc9; text-decoration: none; font-weight: 800; box-shadow: 0 5px 18px #643c6c12;
+    }
+    .eyebrow { color: #9c72a7; font-size: .76rem; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 20px 0 4px; color: var(--plum); font: 700 clamp(2.4rem, 6vw, 4.35rem)/1 "Dancing Script", cursive; }
+    .intro { margin: 9px 0 22px; color: var(--muted); font-size: 1.02rem; max-width: 780px; line-height: 1.6; }
+    .panel {
+      overflow: hidden; border: 1px solid #eadceb; border-radius: 25px;
+      background: #ffffffd9; box-shadow: 0 18px 50px #65326f13;
+    }
+
+    /* ---- Barra de atualização ---- */
+    .atu { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; padding: 14px 22px; margin: 18px 0; }
+    .atu b { display: block; color: var(--plum); }
+    .atu small { color: var(--muted); font-weight: 700; }
+    .atu .dica { color: #9c72a7; font-size: .82rem; font-weight: 700; }
+
+    /* ---- Seletor de meses ---- */
+    .meses { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .mes-btn {
+      min-height: 44px; padding: 8px 16px; border: 1px solid #e6d6ec; border-radius: 99px;
+      color: var(--plum); background: #ffffffd9; font-weight: 900; transition: transform .15s;
+    }
+    .mes-btn:hover { transform: translateY(-2px); }
+    .mes-btn.on { color: #fff; border-color: transparent; background: linear-gradient(135deg, #bd68bf, #8648a8); box-shadow: 0 7px 18px #84489935; }
+
+    /* ---- Resumo (cards) ---- */
+    .resumo { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .rcard { padding: 18px 20px; border: 1px solid var(--line); border-radius: 20px; background: #ffffffd9; box-shadow: 0 14px 34px #65326f12; }
+    .rcard span { color: var(--muted); font-weight: 800; font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; }
+    .rcard strong { display: block; margin-top: 6px; color: var(--plum); font-size: 1.6rem; }
+    .rcard.up strong { color: var(--verde); }
+    .rcard.down strong { color: var(--vermelho); }
+
+    .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .bloco { padding: 20px 22px; margin-bottom: 16px; }
+    .bloco h2 { margin: 0 0 14px; color: var(--plum); font: 700 1.5rem/1 "Dancing Script", cursive; }
+
+    /* ---- Barras de categoria ---- */
+    .cat { display: grid; gap: 12px; }
+    .cat-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: baseline; }
+    .cat-row .c-nome { font-weight: 800; color: var(--ink); }
+    .cat-row .c-val { font-weight: 900; color: var(--plum); }
+    .cat-bar { grid-column: 1 / -1; height: 10px; border-radius: 99px; background: #f0e6f2; overflow: hidden; }
+    .cat-bar > i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #ffd166, #ef476f, #9d4edd); }
+    .cat-row small { color: var(--muted); font-weight: 700; }
+
+    /* ---- Formas de pagamento ---- */
+    .pag { display: grid; gap: 9px; }
+    .pag-row { display: flex; justify-content: space-between; padding: 10px 14px; border-radius: 14px; background: #faf5fd; border: 1px solid #f0e3f5; font-weight: 800; }
+    .pag-row b { color: var(--plum); }
+
+    /* ---- Tabelas / listas ---- */
+    details.bloco > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; }
+    details.bloco > summary::-webkit-details-marker { display: none; }
+    details.bloco > summary h2 { margin: 0; }
+    details.bloco > summary .tag { color: var(--muted); font-weight: 800; font-size: .82rem; }
+    .tabela { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: .9rem; }
+    .tabela th { text-align: left; color: #9c72a7; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; padding: 8px 10px; border-bottom: 2px solid #f0e3f5; }
+    .tabela td { padding: 9px 10px; border-bottom: 1px solid #f4ecf7; }
+    .tabela td.v { text-align: right; font-weight: 900; color: var(--plum); white-space: nowrap; }
+    .tabela tr:hover td { background: #faf5fd; }
+    .pago-sim { color: var(--verde); font-weight: 900; }
+    .pago-nao { color: #b0825a; font-weight: 900; }
+    .vazio { padding: 18px; color: var(--muted); font-weight: 700; text-align: center; }
+    .total-linha td { font-weight: 900; color: var(--plum); border-top: 2px solid #eadceb; }
+
+    footer { padding: 26px 0 0; color: #a18da4; font-size: .78rem; text-align: center; }
+
+    @media (max-width: 720px) {
+      .duas { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .page { padding: 14px 13px 32px; }
+      .topline .eyebrow { font-size: .6rem; text-align: right; }
+      h1 { margin-top: 17px; }
+      .intro { font-size: .94rem; }
+      .tabela { font-size: .82rem; }
+      .tabela th, .tabela td { padding: 7px 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="natal.css">
+  <script src="natal.js" defer></script>
+</head>
+<body class="natal-claro">
+  <main class="page">
+    <div class="topline">
+      <a class="back" href="menu.html" aria-label="Voltar ao Nosso Cantinho">← Nosso Cantinho</a>
+    </div>
+    <h1>Meu Dinheiro <span aria-hidden="true">💰</span></h1>
+
+    <!-- Barra de atualização -->
+    <section class="panel atu">
+      <div>
+        <b id="infoArquivo">planilha financeira</b>
+        <small>dados atualizados em <span id="infoData"></span></small>
+      </div>
+    </section>
+
+    <nav class="meses" id="meses" aria-label="Escolher mês"></nav>
+
+    <section class="resumo" id="resumo"></section>
+
+    <div class="duas">
+      <section class="panel bloco">
+        <h2>Gastos por categoria</h2>
+        <div class="cat" id="cat"></div>
+      </section>
+      <section class="panel bloco">
+        <h2>Formas de pagamento</h2>
+        <div class="pag" id="pag"></div>
+      </section>
+    </div>
+
+    <details class="panel bloco" open>
+      <summary><h2>Fixos do mês</h2><span class="tag" id="tagFixos"></span></summary>
+      <div id="tabFixos"></div>
+    </details>
+
+    <details class="panel bloco">
+      <summary><h2>Gastos do mês</h2><span class="tag" id="tagGastos"></span></summary>
+      <div id="tabGastos"></div>
+    </details>
+
+    <details class="panel bloco">
+      <summary><h2>Cartão de crédito</h2><span class="tag" id="tagCartao"></span></summary>
+      <div id="tabCartao"></div>
+    </details>
+
+    <section class="panel bloco">
+      <h2>Panorama anual</h2>
+      <div id="tabPanorama"></div>
+    </section>
+
+    <section class="panel bloco">
+      <h2>Investimentos e reservas</h2>
+      <div id="tabInvest"></div>
+    </section>
+
+  </main>
+
+  <script>
+  /* =========================================================
+     💰 FINANÇAS — dados embutidos
+     Os valores abaixo vêm da planilha "4 cartões" do João.
+     Para atualizar, gere novamente a partir do .xlsx e substitua
+     o objeto DADOS abaixo.
+     ========================================================= */
+  const DADOS = {
+  "arquivo": "Cópia de Template 4 cartões - Planilha Financeira (cinza).xlsx",
+  "importadoEm": "2026-12-06T16:19:23.230Z",
+  "meses": {
+    "Janeiro": {
+      "mes": "Janeiro",
+      "fixos": [
+        {
+          "nome": "Academia",
+          "pago": false,
+          "data": "01/01/2024",
+          "tipo": "Crédito 1",
+          "categoria": "Saúde",
+          "valor": 0.01
+        }
+      ],
+      "gastos": [],
+      "cartao": [],
+      "entradas": [],
+      "invest": [
+        {
+          "tipo": "Reserva",
+          "valor": 0
+        },
+        {
+          "tipo": "Renda fixa",
+          "valor": 0
+        }
+      ],
+      "categorias": [
+        {
+          "nome": "Saúde",
+          "esperado": null,
+          "gasto": 0.01
+        }
+      ],
+      "pagamento": [
+        {
+          "tipo": "Crédito 1",
+          "valor": 0.01
+        }
+      ],
+      "totalFixos": 0.01,
+      "totalGastosMes": 0,
+      "totalCartao": 0,
+      "totalGastos": 0.01,
+      "totalEntradas": 0,
+      "saldo": -0.01,
+      "investido": 0
+    },
+    "Julho": {
+      "mes": "Julho",
+      "fixos": [
+        {
+          "nome": "Cartão",
+          "pago": true,
+          "data": "07/07/2026",
+          "tipo": "Débito",
+          "categoria": "Contas",
+          "valor": 250
+        },
+        {
+          "nome": "Monitor",
+          "pago": true,
+          "data": "05/07/2026",
+          "tipo": "Crédito 1",
+          "categoria": "Lazer",
+          "valor": 117
+        },
+        {
+          "nome": "Faculdade",
+          "pago": true,
+          "data": "05/07/2026",
+          "tipo": "Débito",
+          "categoria": "Desenvolvimento",
+          "valor": 160
+        },
+        {
+          "nome": "Luz",
+          "pago": true,
+          "data": "08/07/2026",
+          "tipo": "Débito",
+          "categoria": "Contas",
+          "valor": 137
+        },
+        {
+          "nome": "Lu",
+          "pago": true,
+          "data": "27/07/2026",
+          "tipo": "Débito",
+          "categoria": "Necessidades",
+          "valor": 100
+        }
+      ],
+      "gastos": [
+        {
+          "nome": "Lanche lu",
+          "data": "07/07/2026",
+          "tipo": "Débito",
+          "categoria": "IFood/restaurante",
+          "valor": 60
+        }
+      ],
+      "cartao": [],
+      "entradas": [
+        {
+          "nome": "Salário",
+          "valor": 1300
+        }
+      ],
+      "invest": [
+        {
+          "tipo": "Reserva",
+          "valor": 1450
+        },
+        {
+          "tipo": "Renda fixa",
+          "valor": 400
+        }
+      ],
+      "categorias": [
+        {
+          "nome": "Necessidades",
+          "esperado": null,
+          "gasto": 100
+        },
+        {
+          "nome": "Desenvolvimento",
+          "esperado": null,
+          "gasto": 160
+        },
+        {
+          "nome": "Lazer",
+          "esperado": null,
+          "gasto": 117
+        },
+        {
+          "nome": "IFood/restaurante",
+          "esperado": null,
+          "gasto": 60
+        },
+        {
+          "nome": "Contas",
+          "esperado": null,
+          "gasto": 387
+        }
+      ],
+      "pagamento": [
+        {
+          "tipo": "Débito",
+          "valor": 707
+        },
+        {
+          "tipo": "Crédito 1",
+          "valor": 117
+        }
+      ],
+      "totalFixos": 764,
+      "totalGastosMes": 60,
+      "totalCartao": 0,
+      "totalGastos": 824,
+      "totalEntradas": 1300,
+      "saldo": 476,
+      "investido": 1850
+    },
+    "Agosto": {
+      "mes": "Agosto",
+      "fixos": [
+        {
+          "nome": "Faculdade",
+          "pago": true,
+          "data": "05/08/2026",
+          "tipo": "Débito",
+          "categoria": "Contas",
+          "valor": 160
+        },
+        {
+          "nome": "luz",
+          "pago": true,
+          "data": "06/08/2026",
+          "tipo": "Débito",
+          "categoria": "Contas",
+          "valor": 111
+        }
+      ],
+      "gastos": [
+        {
+          "nome": "Requerimento CNH",
+          "data": "10/08/2026",
+          "tipo": "Débito",
+          "categoria": "Desenvolvimento",
+          "valor": 180
+        },
+        {
+          "nome": "Pai",
+          "data": "10/08/2026",
+          "tipo": "Débito",
+          "categoria": "Necessidades",
+          "valor": 50
+        },
+        {
+          "nome": "Lu",
+          "data": "61",
+          "tipo": "Débito",
+          "categoria": "Necessidades",
+          "valor": 61
+        },
+        {
+          "nome": "3 camisas shein",
+          "data": "70",
+          "tipo": "Débito",
+          "categoria": "Roupa",
+          "valor": 70
+        }
+      ],
+      "cartao": [
+        {
+          "nome": "Relogio",
+          "parcelas": "01/02/2026",
+          "data": "27/07/2026",
+          "tipo": "Crédito 1",
+          "categoria": "Eletrônicos",
+          "valor": 170
+        },
+        {
+          "nome": "Credito - Despesas",
+          "parcelas": "1",
+          "data": "07/08/2026",
+          "tipo": "Crédito 1",
+          "categoria": "Necessidades",
+          "valor": 120
+        }
+      ],
+      "entradas": [
+        {
+          "nome": "Salário",
+          "valor": 1300
+        }
+      ],
+      "invest": [
+        {
+          "tipo": "Reserva",
+          "valor": 1700
+        },
+        {
+          "tipo": "Renda fixa",
+          "valor": 0
+        }
+      ],
+      "categorias": [
+        {
+          "nome": "Necessidades",
+          "esperado": null,
+          "gasto": 231
+        },
+        {
+          "nome": "Roupa",
+          "esperado": null,
+          "gasto": 70
+        },
+        {
+          "nome": "Desenvolvimento",
+          "esperado": null,
+          "gasto": 180
+        },
+        {
+          "nome": "Eletrônicos",
+          "esperado": null,
+          "gasto": 170
+        },
+        {
+          "nome": "Assinaturas",
+          "esperado": 20,
+          "gasto": 0
+        },
+        {
+          "nome": "IFood/restaurante",
+          "esperado": 100,
+          "gasto": 0
+        },
+        {
+          "nome": "Contas",
+          "esperado": null,
+          "gasto": 271
+        }
+      ],
+      "pagamento": [
+        {
+          "tipo": "Débito",
+          "valor": 632
+        },
+        {
+          "tipo": "Crédito 1",
+          "valor": 290
+        }
+      ],
+      "totalFixos": 271,
+      "totalGastosMes": 361,
+      "totalCartao": 290,
+      "totalGastos": 922,
+      "totalEntradas": 1300,
+      "saldo": 378,
+      "investido": 1700
+    },
+    "Setembro": {
+      "mes": "Setembro",
+      "fixos": [
+        {
+          "nome": "faculdade",
+          "pago": true,
+          "data": "05/09/2026",
+          "tipo": "Débito",
+          "categoria": "Desenvolvimento",
+          "valor": 162
+        },
+        {
+          "nome": "futebol",
+          "pago": true,
+          "data": "05/09/2026",
+          "tipo": "Débito",
+          "categoria": "Lazer",
+          "valor": 25
+        },
+        {
+          "nome": "luz",
+          "pago": true,
+          "data": "05/09/2026",
+          "tipo": "Débito",
+          "categoria": "Contas",
+          "valor": 99
+        }
+      ],
+      "gastos": [
+        {
+          "nome": "food - lu",
+          "data": "06/09/2026",
+          "tipo": "Débito",
+          "categoria": "IFood/restaurante",
+          "valor": 60
+        }
+      ],
+      "cartao": [
+        {
+          "nome": "Relogio",
+          "parcelas": "02/02/2026",
+          "data": "07/09/2026",
+          "tipo": "Crédito 1",
+          "categoria": "Beleza",
+          "valor": 0
+        },
+        {
+          "nome": "credito",
+          "parcelas": "1",
+          "data": "07/09/2026",
+          "tipo": "Crédito 1",
+          "categoria": "Contas",
+          "valor": 430
+        }
+      ],
+      "entradas": [
+        {
+          "nome": "Salário",
+          "valor": 1400
+        }
+      ],
+      "invest": [
+        {
+          "tipo": "Reserva",
+          "valor": 0
+        },
+        {
+          "tipo": "Renda fixa",
+          "valor": 0
+        }
+      ],
+      "categorias": [
+        {
+          "nome": "Desenvolvimento",
+          "esperado": null,
+          "gasto": 162
+        },
+        {
+          "nome": "Lazer",
+          "esperado": null,
+          "gasto": 25
+        },
+        {
+          "nome": "IFood/restaurante",
+          "esperado": null,
+          "gasto": 60
+        },
+        {
+          "nome": "Contas",
+          "esperado": null,
+          "gasto": 529
+        }
+      ],
+      "pagamento": [
+        {
+          "tipo": "Débito",
+          "valor": 346
+        },
+        {
+          "tipo": "Crédito 1",
+          "valor": 430
+        }
+      ],
+      "totalFixos": 286,
+      "totalGastosMes": 60,
+      "totalCartao": 430,
+      "totalGastos": 776,
+      "totalEntradas": 1400,
+      "saldo": 624,
+      "investido": 0
+    },
+    "Outubro": {
+      "mes": "Outubro",
+      "fixos": [
+        {
+          "nome": "Cartão credito",
+          "pago": true,
+          "data": "7",
+          "tipo": "Crédito 1",
+          "categoria": "Contas",
+          "valor": 345
+        },
+        {
+          "nome": "Cartão lu",
+          "pago": true,
+          "data": "7",
+          "tipo": "Crédito 2",
+          "categoria": "Contas",
+          "valor": 100
+        },
+        {
+          "nome": "Faculdade",
+          "pago": true,
+          "data": "5",
+          "tipo": "Débito",
+          "categoria": "Desenvolvimento",
+          "valor": 160
+        }
+      ],
+      "gastos": [
+        {
+          "nome": "Chuteira",
+          "data": "1",
+          "tipo": "Débito",
+          "categoria": "Lazer",
+          "valor": 150
+        },
+        {
+          "nome": "Feijoada",
+          "data": "3",
+          "tipo": "Débito",
+          "categoria": "Lazer",
+          "valor": 35
+        },
+        {
+          "nome": "Gasolina - Viagem",
+          "data": "1",
+          "tipo": "Débito",
+          "categoria": "Necessidades",
+          "valor": 130
+        },
+        {
+          "nome": "Comida - Vale",
+          "data": "7",
+          "tipo": "Débito",
+          "categoria": "Necessidades",
+          "valor": 150
+        }
+      ],
+      "cartao": [],
+      "entradas": [
+        {
+          "nome": "Salário",
+          "valor": 1400
+        },
+        {
+          "nome": "Férias",
+          "valor": 1900
+        }
+      ],
+      "invest": [
+        {
+          "tipo": "Reserva",
+          "valor": 0
+        },
+        {
+          "tipo": "Renda fixa",
+          "valor": 0
+        }
+      ],
+      "categorias": [
+        {
+          "nome": "Necessidades",
+          "esperado": null,
+          "gasto": 280
+        },
+        {
+          "nome": "Desenvolvimento",
+          "esperado": null,
+          "gasto": 160
+        },
+        {
+          "nome": "Lazer",
+          "esperado": null,
+          "gasto": 185
+        },
+        {
+          "nome": "Contas",
+          "esperado": null,
+          "gasto": 445
+        }
+      ],
+      "pagamento": [
+        {
+          "tipo": "Débito",
+          "valor": 625
+        },
+        {
+          "tipo": "Crédito 1",
+          "valor": 345
+        },
+        {
+          "tipo": "Crédito 2",
+          "valor": 100
+        }
+      ],
+      "totalFixos": 605,
+      "totalGastosMes": 465,
+      "totalCartao": 0,
+      "totalGastos": 1070,
+      "totalEntradas": 3300,
+      "saldo": 2230,
+      "investido": 0
+    },
+    "Dezembro": {
+      "mes": "Dezembro",
+      "fixos": [
+        {
+          "nome": "Cartão Lu",
+          "pago": true,
+          "data": "01/12/2026",
+          "tipo": "Débito",
+          "categoria": "Necessidades",
+          "valor": 114
+        },
+        {
+          "nome": "Cartão de credito",
+          "pago": false,
+          "data": "07/12/2026",
+          "tipo": "Crédito 1",
+          "categoria": "Contas",
+          "valor": 510
+        },
+        {
+          "nome": "Facul",
+          "pago": true,
+          "data": "01/12/2026",
+          "tipo": "Débito",
+          "categoria": "Desenvolvimento",
+          "valor": 160
+        }
+      ],
+      "gastos": [
+        {
+          "nome": "Lanche lu",
+          "data": "05/12/2026",
+          "tipo": "Débito",
+          "categoria": "IFood/restaurante",
+          "valor": 50
+        }
+      ],
+      "cartao": [
+        {
+          "nome": "Tv",
+          "parcelas": "1",
+          "data": "01/12/2026",
+          "tipo": "Débito",
+          "categoria": "Eletrônicos",
+          "valor": 550
+        },
+        {
+          "nome": "Fut",
+          "parcelas": "1",
+          "data": "01/12/2026",
+          "tipo": "Débito",
+          "categoria": "Lazer",
+          "valor": 23
+        },
+        {
+          "nome": "Cadeira",
+          "parcelas": "01/04/2026",
+          "data": "01/12/2026",
+          "tipo": "Crédito 1",
+          "categoria": "Necessidades",
+          "valor": 140
+        },
+        {
+          "nome": "Presentes + Calça",
+          "parcelas": "1",
+          "data": "05/12/2026",
+          "tipo": "Débito",
+          "categoria": "Beleza",
+          "valor": 170
+        }
+      ],
+      "entradas": [
+        {
+          "nome": "Salário",
+          "valor": 1400
+        },
+        {
+          "nome": "1º Parcela decimo",
+          "valor": 840
+        }
+      ],
+      "invest": [
+        {
+          "tipo": "Reserva",
+          "valor": 0
+        },
+        {
+          "tipo": "Renda fixa",
+          "valor": 0
+        }
+      ],
+      "categorias": [
+        {
+          "nome": "Necessidades",
+          "esperado": null,
+          "gasto": 254
+        },
+        {
+          "nome": "Beleza",
+          "esperado": null,
+          "gasto": 170
+        },
+        {
+          "nome": "Desenvolvimento",
+          "esperado": null,
+          "gasto": 160
+        },
+        {
+          "nome": "Lazer",
+          "esperado": null,
+          "gasto": 23
+        },
+        {
+          "nome": "Eletrônicos",
+          "esperado": null,
+          "gasto": 550
+        },
+        {
+          "nome": "IFood/restaurante",
+          "esperado": null,
+          "gasto": 50
+        },
+        {
+          "nome": "Contas",
+          "esperado": null,
+          "gasto": 510
+        }
+      ],
+      "pagamento": [
+        {
+          "tipo": "Débito",
+          "valor": 1067
+        },
+        {
+          "tipo": "Crédito 1",
+          "valor": 650
+        }
+      ],
+      "totalFixos": 784,
+      "totalGastosMes": 50,
+      "totalCartao": 883,
+      "totalGastos": 1717,
+      "totalEntradas": 2240,
+      "saldo": 1600,
+      "investido": 0
+    }
+  },
+  "ordem": [
+    "Janeiro",
+    "Julho",
+    "Agosto",
+    "Setembro",
+    "Outubro",
+    "Dezembro"
+  ]
+};
+
+  const brl = n => Number(n || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+  let mesAtual = null;
+
+  function render(dados) {
+    document.getElementById("infoArquivo").textContent = dados.arquivo || "planilha financeira";
+    document.getElementById("infoData").textContent = new Date(dados.importadoEm).toLocaleString("pt-BR");
+
+    const nav = document.getElementById("meses");
+    nav.innerHTML = dados.ordem.map(m => `<button class="mes-btn" data-mes="${m}" type="button">${m}</button>`).join("");
+    nav.querySelectorAll(".mes-btn").forEach(b => b.addEventListener("click", () => { mesAtual = b.dataset.mes; renderMes(); }));
+
+    mesAtual = dados.ordem[dados.ordem.length - 1];
+    renderMes();
+    renderPanorama();
+    renderInvest();
+  }
+
+  function renderMes() {
+    document.querySelectorAll(".mes-btn").forEach(b => b.classList.toggle("on", b.dataset.mes === mesAtual));
+    const d = DADOS.meses[mesAtual];
+    if (!d) return;
+
+    document.getElementById("resumo").innerHTML = `
+      <div class="rcard up"><span>Entradas</span><strong>${brl(d.totalEntradas)}</strong></div>
+      <div class="rcard down"><span>Gastos do mês</span><strong>${brl(d.totalGastos)}</strong></div>
+      <div class="rcard ${d.saldo >= 0 ? "up" : "down"}"><span>Saldo</span><strong>${brl(d.saldo)}</strong></div>
+      <div class="rcard"><span>Investido</span><strong>${brl(d.investido)}</strong></div>`;
+
+    const max = Math.max(1, ...d.categorias.map(c => c.gasto));
+    document.getElementById("cat").innerHTML = d.categorias.length
+      ? d.categorias.slice().sort((a, b) => b.gasto - a.gasto).map(c => `
+          <div class="cat-row">
+            <span class="c-nome">${esc(c.nome)} ${c.esperado != null ? `<small>(meta ${brl(c.esperado)})</small>` : ""}</span>
+            <span class="c-val">${brl(c.gasto)}</span>
+            <span class="cat-bar"><i style="width:${Math.round((c.gasto / max) * 100)}%"></i></span>
+          </div>`).join("")
+      : '<div class="vazio">Sem gastos lançados neste mês.</div>';
+
+    document.getElementById("pag").innerHTML = d.pagamento.length
+      ? d.pagamento.map(p => `<div class="pag-row"><span>${esc(p.tipo)}</span><b>${brl(p.valor)}</b></div>`).join("")
+      : '<div class="vazio">Sem lançamentos neste mês.</div>';
+
+    document.getElementById("tagFixos").textContent = brl(d.totalFixos);
+    document.getElementById("tagGastos").textContent = brl(d.totalGastosMes);
+    document.getElementById("tagCartao").textContent = brl(d.totalCartao);
+
+    document.getElementById("tabFixos").innerHTML = tabela(
+      ["Nome", "Pago?", "Data", "Tipo", "Categoria", "Valor"],
+      d.fixos.map(f => [
+        esc(f.nome),
+        f.pago ? '<span class="pago-sim">✓</span>' : '<span class="pago-nao">—</span>',
+        esc(f.data), esc(f.tipo), esc(f.categoria), `<span class="v">${brl(f.valor)}</span>`
+      ]),
+      ["", "", "", "", "Total", `<span class="v">${brl(d.totalFixos)}</span>`]
+    );
+
+    document.getElementById("tabGastos").innerHTML = tabela(
+      ["Nome", "Data", "Tipo", "Categoria", "Valor"],
+      d.gastos.map(g => [esc(g.nome), esc(g.data), esc(g.tipo), esc(g.categoria), `<span class="v">${brl(g.valor)}</span>`]),
+      ["", "", "", "Total", `<span class="v">${brl(d.totalGastosMes)}</span>`]
+    );
+
+    document.getElementById("tabCartao").innerHTML = tabela(
+      ["Nome", "Parcelas", "Data", "Tipo", "Categoria", "Valor"],
+      d.cartao.map(c => [esc(c.nome), esc(c.parcelas), esc(c.data), esc(c.tipo), esc(c.categoria), `<span class="v">${brl(c.valor)}</span>`]),
+      ["", "", "", "", "Total", `<span class="v">${brl(d.totalCartao)}</span>`]
+    );
+  }
+
+  function tabela(cabecalhos, linhas, total) {
+    if (!linhas.length) return '<div class="vazio">Nada lançado aqui neste mês.</div>';
+    const th = cabecalhos.map(h => `<th>${esc(h)}</th>`).join("");
+    const tr = linhas.map(l => `<tr>${l.map(c => `<td>${c}</td>`).join("")}</tr>`).join("");
+    const tt = total ? `<tr class="total-linha">${total.map(c => `<td>${c}</td>`).join("")}</tr>` : "";
+    return `<table class="tabela"><thead><tr>${th}</tr></thead><tbody>${tr}${tt}</tbody></table>`;
+  }
+
+  function renderPanorama() {
+    const linhas = DADOS.ordem.map(m => {
+      const d = DADOS.meses[m];
+      return `<tr><td>${esc(m)}</td><td class="v">${brl(d.totalGastos)}</td><td class="v">${brl(d.totalEntradas)}</td><td class="v" style="color:${d.saldo >= 0 ? 'var(--verde)' : 'var(--vermelho)'}">${brl(d.saldo)}</td></tr>`;
+    }).join("");
+    const tg = DADOS.ordem.reduce((a, m) => a + DADOS.meses[m].totalGastos, 0);
+    const te = DADOS.ordem.reduce((a, m) => a + DADOS.meses[m].totalEntradas, 0);
+    document.getElementById("tabPanorama").innerHTML = `
+      <table class="tabela">
+        <thead><tr><th>Mês</th><th style="text-align:right">Gastos</th><th style="text-align:right">Entradas</th><th style="text-align:right">Diferença</th></tr></thead>
+        <tbody>${linhas}</tbody>
+        <tfoot><tr class="total-linha"><td>Total</td><td class="v">${brl(tg)}</td><td class="v">${brl(te)}</td><td class="v">${brl(te - tg)}</td></tr></tfoot>
+      </table>`;
+  }
+
+  function renderInvest() {
+    const linhas = DADOS.ordem.map(m => {
+      const d = DADOS.meses[m];
+      const mapa = {}; d.invest.forEach(i => mapa[i.tipo.toLowerCase()] = i.valor);
+      const reserva = mapa["reserva"] || 0, rf = mapa["renda fixa"] || 0, rv = mapa["renda variável"] || mapa["renda variavel"] || 0;
+      return `<tr><td>${esc(m)}</td><td class="v">${brl(reserva)}</td><td class="v">${brl(rf)}</td><td class="v">${brl(rv)}</td><td class="v">${brl(reserva + rf + rv)}</td></tr>`;
+    }).join("");
+    document.getElementById("tabInvest").innerHTML = `
+      <table class="tabela">
+        <thead><tr><th>Mês</th><th style="text-align:right">Reserva</th><th style="text-align:right">Renda fixa</th><th style="text-align:right">Renda variável</th><th style="text-align:right">Total</th></tr></thead>
+        <tbody>${linhas}</tbody>
+      </table>`;
+  }
+
+  render(DADOS);
+  </script>
+</body>
+</html>
