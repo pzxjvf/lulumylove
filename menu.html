@@ -13,13 +13,12 @@
         margin: 0;
         background: linear-gradient(135deg, #ff0055, #4a00e0);
         font-family: "Nunito", sans-serif;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100vh;
+        min-height: 100vh;
         color: #fff;
-        overflow: hidden;
+        overflow-x: hidden;
         position: relative;
+        padding: 18px 16px 40px;
+        box-sizing: border-box;
         animation: fadeIn 1s ease-in-out;
     }
 
@@ -54,7 +53,49 @@
     .container {
         text-align: center;
         z-index: 10;
+        position: relative;
+        max-width: 960px;
+        margin: 0 auto;
+        min-height: calc(100vh - 300px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
     }
+
+    /* ====== Topo: ações + histórico de comemorações ====== */
+    .topo { width: min(980px, 100%); margin: 0 auto 20px; position: relative; z-index: 20; }
+    .topo-acoes { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .historico {
+        background: rgba(255,255,255,0.12);
+        border: 1.5px solid rgba(255,255,255,0.28);
+        border-radius: 22px;
+        padding: 14px 16px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 12px 30px rgba(50, 8, 80, 0.28);
+    }
+    .historico-titulo {
+        display: flex; align-items: center; gap: 8px;
+        font-weight: 800; font-size: 0.78em; letter-spacing: 1.6px;
+        text-transform: uppercase; color: #ffe6f3; margin-bottom: 10px;
+        font-family: "Nunito", sans-serif;
+    }
+    .historico-titulo::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0.4), transparent); }
+    .historico-lista { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 6px; }
+    .historico-lista::-webkit-scrollbar { height: 6px; }
+    .historico-lista::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.35); border-radius: 8px; }
+    .historico-item {
+        flex: 0 0 auto; display: flex; align-items: center; gap: 10px;
+        padding: 10px 14px; border-radius: 16px; cursor: pointer; text-align: left;
+        color: #fff; font-family: "Nunito", sans-serif;
+        background: rgba(255,255,255,0.15); border: 1.5px solid rgba(255,255,255,0.3);
+        transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+    .historico-item:hover { background: rgba(255,255,255,0.28); transform: translateY(-2px); }
+    .historico-item.atual { border-color: #ffeb3b; box-shadow: 0 0 18px rgba(255,235,59,0.45); }
+    .historico-item .hi-ico { font-size: 1.5rem; line-height: 1; }
+    .historico-item .hi-txt b { display: block; font-size: 0.9rem; font-weight: 800; }
+    .historico-item .hi-txt span { font-size: 0.72rem; opacity: 0.85; }
 
     h1 {
         font-weight: 800;
@@ -118,10 +159,6 @@
 
     /* ====== Botão de Novidades (Patch Notes) ====== */
     .news-btn {
-        position: fixed;
-        top: 22px;
-        right: 22px;
-        z-index: 50;
         background: linear-gradient(135deg, #ffd166, #ef476f 50%, #c77dff 100%);
         color: white;
         border: 1.5px solid rgba(255,255,255,0.35);
@@ -386,12 +423,11 @@
         line-height: 1.4;
     }
 
-    /* ====== Botão de Parabéns (reabre a homenagem) ====== */
+    /* ====== Botão de Comemorações (reabre a homenagem) ====== */
     .congrats-reopen {
-        position: fixed;
-        top: 22px;
-        left: 22px;
-        z-index: 50;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
         background: linear-gradient(135deg, #ffd166, #ef476f);
         color: #fff;
         border: 1.5px solid rgba(255,255,255,0.4);
@@ -645,7 +681,11 @@
         .icon { font-size: 2.1rem; }
         .patch-title { font-size: 1.9em; }
         .patch-entry-title { margin-left: 0; font-size: 1.35em; }
-        .news-btn { top: 12px; right: 12px; padding: 7px 13px; font-size: 0.75em; }
+        .news-btn { padding: 7px 13px; font-size: 0.75em; }
+        .congrats-reopen { padding: 7px 12px; font-size: 0.75em; }
+        .topo-acoes { justify-content: center; }
+        .container { min-height: auto; padding-top: 8px; }
+        .historico { padding: 12px; }
     }
 </style>
 <link rel="stylesheet" href="natal.css">
@@ -653,6 +693,22 @@
 </head>
 
 <body>
+
+<div class="topo">
+  <div class="topo-acoes">
+    <button class="congrats-reopen" id="congratsReopen" onclick="openCongrats()">
+      🎉 Comemorações
+    </button>
+    <button class="news-btn" id="newsBtn" onclick="openPatchNotes(true)">
+      <span class="news-dot" id="newsDot"></span>
+      <span>📰 Novidades do Cantinho</span>
+    </button>
+  </div>
+  <section class="historico" aria-label="Histórico de comemorações">
+    <div class="historico-titulo">📜 Histórico de comemorações</div>
+    <div class="historico-lista" id="historicoLista"></div>
+  </section>
+</div>
 
 <div class="container">
     <h1>💜 Nosso Cantinho 💜</h1>
@@ -709,19 +765,13 @@
             <div class="icon">📖</div>
             <span>Nosso Livro</span>
         </div>
+
+        <div class="card card-special" onclick="openPage('conquistas.html')">
+            <div class="icon">🏆</div>
+            <span>Conquistas</span>
+        </div>
     </div>
 </div>
-
-<!-- Botão de Parabéns (canto superior esquerdo) -->
-<button class="congrats-reopen" id="congratsReopen" onclick="openCongrats()">
-  🎓 Ver parabéns
-</button>
-
-<!-- Botão de Novidades (canto superior direito) -->
-<button class="news-btn" id="newsBtn" onclick="openPatchNotes(true)">
-  <span class="news-dot" id="newsDot"></span>
-  <span>📰 Novidades do Cantinho</span>
-</button>
 
 <!-- Modal de Patch Notes -->
 <div class="patch-overlay" id="patchOverlay">
@@ -744,51 +794,22 @@
   </div>
 </div>
 
-<!-- Modal de Parabéns (TCC) -->
+<!-- Modal de Comemorações (conteúdo preenchido por JS) -->
 <div class="congrats-overlay" id="congratsOverlay">
   <div class="confetti" id="confettiBox"></div>
   <div class="congrats-modal">
     <button class="congrats-close" onclick="closeCongrats()">✕</button>
 
     <div class="congrats-header">
-      <div class="congrats-cap">🎓</div>
-      <div class="congrats-title">Parabéns, amor! 🎉</div>
-      <div class="congrats-sub">Aprovada no TCC</div>
+      <div class="congrats-cap" id="congratsCap">🎓</div>
+      <div class="congrats-title" id="congratsTitle">Parabéns, amor! 🎉</div>
+      <div class="congrats-sub" id="congratsSub"></div>
     </div>
 
-    <div class="congrats-body">
-      <p class="congrats-line">
-        TU conseguiu! <b>Teu TCC foi aprovadíssimo</b>eu sabia que ia dar certo,
-        sempre soube. Que orgulho de ti. 💜
-      </p>
-
-      <p class="congrats-line">
-        E isso é só o começo: a <b>próxima conquista</b> vai ser a sua
-        <b>aprovação na faculdade</b>. Bora, que tu vai arrasar de novo!
-      </p>
-
-      <p class="congrats-line congrats-highlight">
-         E eu já tenho o privilégio de dizer: tu é a <b>minha futura psicóloga</b>.
-      </p>
-
-      <p class="congrats-line">
-        Por isso, deixa eu te dar um mimo pra comemorar essa vitória:
-      </p>
-
-      <div class="voucher">
-        <div class="voucher-tag">VALE PRESENTE</div>
-        <div class="voucher-value">Vale Lanche</div>
-        <div class="voucher-desc">
-          Vale um lanche de até <b>R$22,00</b>, escolhido por ti!
-        </div>
-        <div class="voucher-code">VALE-LANCHE-22</div>
-      </div>
-    </div>
+    <div class="congrats-body" id="congratsBody"></div>
 
     <div class="congrats-footer">
-      <button class="congrats-btn" onclick="closeCongrats()">
-        💖 Receber o vale lanche
-      </button>
+      <button class="congrats-btn" id="congratsBtn" onclick="closeCongrats()">💜 Fechar</button>
     </div>
   </div>
 </div>
@@ -800,6 +821,30 @@
    Ordem: o item 0 é sempre o mais novo.
    ========================================================= */
 const PATCHES = [
+  {
+    id: "v2.20.0",
+    date: "06 de Dezembro de 2026",
+    title: "Histórico de Comemorações: cada vitória guardada 📜",
+    latest: true,
+    items: [
+      { type: "feat", text: "📜 Barra de Histórico no topo do menu: agora todo cantinho de comemoração fica guardado ali, com a data de cada um. É só tocar pra reviver a homenagem quando quiser." },
+      { type: "feat", text: "🎓 Parabéns de formatura: a homenagem que abre primeiro agora celebra a sua formatura — mais uma etapa vencida, e a próxima conquista já tem nome: a aprovação na faculdade. 💜" },
+      { type: "update", text: "📚 O TCC não foi embora: ele virou um item do histórico, com o seu Vale Lanche guardado, pronto pra abrir de novo a qualquer momento." },
+      { type: "update", text: "🎉 O botão de cima mudou de nome: o antigo 'Ver parabéns' agora é 'Comemorações', o lugar de todas as homenagens." }
+    ]
+  },
+  {
+    id: "v2.19.0",
+    date: "06 de Dezembro de 2026",
+    title: "Sala de Conquistas: a vida dela em troféus 🏆",
+    latest: true,
+    items: [
+      { type: "feat", text: "🏆 Nova aba de Conquistas: um lugar só pra ver todas as conquistas da Lulu, cada uma com o seu emblema." },
+      { type: "feat", text: "✍️ Ela já brilha em Ensino Médio, Formatura, TCC e ENEM — e as próximas ficam com o título de 'Em progresso': Psicologia e CRP, cinzinhas, esperando o próximo nível. 💜" },
+      { type: "feat", text: "🔍 Toca em qualquer emblema pra abrir os detalhes dele, com a medalha grande e a historinha da conquista." },
+      { type: "update", text: "✨ Abas de filtro no topo: veja todas, só as conquistadas ou só as que ainda estão por vir." }
+    ]
+  },
   {
     id: "v2.18.0",
     date: "17 de Novembro de 2026",
@@ -821,7 +866,7 @@ const PATCHES = [
       { type: "feat", text: "🎓 Tela de parabéns nova: assim que você entra no cantinho, aparece uma homenagem pra comemorar a sua aprovação no TCC, com confete caindo e tudo. 💜" },
       { type: "feat", text: "🧠✨ E o recado mais lindo: a próxima conquista vai ser a aprovação na faculdade — e eu já tenho o privilégio de dizer que você é a minha futura psicóloga." },
       { type: "feat", text: "🍔🎁 Vale Lanche de até R$22,00: uma lembrancinha pra comemorar essa vitória, escolhida por você." },
-      { type: "update", text: "🔁 Quiser rever? O botão 🎓 Ver parabéns, no cantinho de cima da tela, abre a homenagem de novo quando você quiser." }
+      { type: "update", text: "🔁 Quiser rever? O botão 🎉 Comemorações, no cantinho de cima da tela, abre a homenagem de novo quando você quiser." }
     ]
   },
   {
@@ -1163,11 +1208,49 @@ document.getElementById("patchOverlay").addEventListener("click", function(e){
 
 <script>
 /* =========================================================
-   🎓 PARABÉNS — Aprovação no TCC
-   Abre sozinho depois do login (1ª vez) e pode ser reaberto
-   pelo botão "🎓 Ver parabéns".
+   🎉 COMEMORAÇÕES — Histórico de homenagens
+   Cada comemoração tem data, emoji e blocos de conteúdo.
+   O histórico aparece na barra do topo do menu; clicar abre a
+   homenagem daquele momento. A mais nova abre sozinha na 1ª vez.
+   Index 0 é sempre a mais recente.
    ========================================================= */
 const CONGRATS_SEEN_KEY = "cantinho_congrats_seen_v1";
+
+const COMEMORACOES = [
+  {
+    id: "formatura",
+    emoji: "🎓",
+    titulo: "Parabéns, amor! 🎉",
+    sub: "Você se formou!",
+    iconeCurto: "🎓",
+    tituloCurto: "Formatura",
+    data: "06 de Dezembro de 2026",
+    dataCurta: "06/12/2026",
+    blocos: [
+      { t: "p", html: "Olha isso: <b>você se formou!</b> Mais uma etapa vencida — e eu já sabia que você ia conseguir. Que orgulho enorme de ti. 💜" },
+      { t: "p", html: "Foi tanta coisa nesse ano: o <b>TCC</b>, o <b>ENEM</b>, a <b>formatura</b>... e você não só passou por tudo, como brilhou em cada pedacinho." },
+      { t: "p", html: "E isso é só o começo: a <b>próxima conquista</b> vai ser a sua <b>aprovação na faculdade</b>. Bora, que tu vai arrasar de novo!" },
+      { t: "hl", html: "E eu já tenho o privilégio de dizer: tu é a <b>minha futura psicóloga</b>." }
+    ]
+  },
+  {
+    id: "tcc",
+    emoji: "📚",
+    titulo: "Parabéns, amor! 🎉",
+    sub: "Aprovada no TCC",
+    iconeCurto: "📚",
+    tituloCurto: "TCC aprovado",
+    data: "16 de Novembro de 2026",
+    dataCurta: "16/11/2026",
+    blocos: [
+      { t: "p", html: "TU conseguiu! <b>Teu TCC foi aprovadíssimo</b> — eu sabia que ia dar certo, sempre soube. Que orgulho de ti. 💜" },
+      { t: "p", html: "E isso é só o começo: a <b>próxima conquista</b> vai ser a sua <b>aprovação na faculdade</b>. Bora, que tu vai arrasar de novo!" },
+      { t: "hl", html: "E eu já tenho o privilégio de dizer: tu é a <b>minha futura psicóloga</b>." },
+      { t: "p", html: "Por isso, deixa eu te dar um mimo pra comemorar essa vitória:" },
+      { t: "voucher", tag: "VALE PRESENTE", valor: "Vale Lanche", desc: "Vale um lanche de até <b>R$22,00</b>, escolhido por ti!", codigo: "VALE-LANCHE-22" }
+    ]
+  }
+];
 
 const CONFETTI_EMOJIS = ["🎉", "🎊", "💜", "💖", "✨", "🎓", "⭐", "🥳", "🌟", "💕"];
 
@@ -1186,9 +1269,51 @@ function spawnConfetti(amount = 42) {
   }
 }
 
-function openCongrats() {
+function blocoHTML(b) {
+  if (b.t === "p") return `<p class="congrats-line">${b.html}</p>`;
+  if (b.t === "hl") return `<p class="congrats-line congrats-highlight">${b.html}</p>`;
+  if (b.t === "voucher") {
+    return `
+      <div class="voucher">
+        <div class="voucher-tag">${b.tag}</div>
+        <div class="voucher-value">${b.valor}</div>
+        <div class="voucher-desc">${b.desc}</div>
+        <div class="voucher-code">${b.codigo}</div>
+      </div>`;
+  }
+  return "";
+}
+
+function renderComemoracao(id) {
+  const c = COMEMORACOES.find(x => x.id === id) || COMEMORACOES[0];
+  document.getElementById("congratsCap").textContent = c.emoji;
+  document.getElementById("congratsTitle").textContent = c.titulo;
+  document.getElementById("congratsSub").textContent = c.sub;
+  document.getElementById("congratsBody").innerHTML = c.blocos.map(blocoHTML).join("");
+  const temVoucher = c.blocos.some(b => b.t === "voucher");
+  document.getElementById("congratsBtn").textContent = temVoucher ? "💖 Receber o vale lanche" : "💜 Fechar";
+  document.querySelectorAll(".historico-item").forEach(el =>
+    el.classList.toggle("atual", el.dataset.id === c.id)
+  );
+}
+
+function renderHistorico() {
+  const box = document.getElementById("historicoLista");
+  if (!box) return;
+  box.innerHTML = COMEMORACOES.map((c, i) => `
+    <button class="historico-item ${i === 0 ? "atual" : ""}" data-id="${c.id}" type="button">
+      <span class="hi-ico" aria-hidden="true">${c.iconeCurto}</span>
+      <span class="hi-txt"><b>${c.tituloCurto}</b><span>${c.dataCurta}</span></span>
+    </button>`).join("");
+  box.querySelectorAll(".historico-item").forEach(el =>
+    el.addEventListener("click", () => openCongrats(el.dataset.id))
+  );
+}
+
+function openCongrats(id) {
   const overlay = document.getElementById("congratsOverlay");
   if (!overlay) return;
+  renderComemoracao(id);
   spawnConfetti();
   overlay.classList.add("open");
   document.body.style.overflow = "hidden";
@@ -1201,19 +1326,20 @@ function closeCongrats() {
   document.body.style.overflow = "";
   const eraPrimeiraVez = !localStorage.getItem(CONGRATS_SEEN_KEY);
   localStorage.setItem(CONGRATS_SEEN_KEY, "1");
-  // Na primeira visita, depois do parabéns, mostra as novidades se houver.
+  // Na primeira visita, depois da comemoração, mostra as novidades se houver.
   if (eraPrimeiraVez && countNewPatches() > 0) {
     setTimeout(() => openPatchNotes(false), 400);
   }
 }
 
-/* Clicar fora do card fecha o parabéns */
+/* Clicar fora do card fecha a comemoração */
 document.getElementById("congratsOverlay").addEventListener("click", function(e){
   if (e.target === this) closeCongrats();
 });
 
-/* Auto-abre na primeira vez que entra depois do login */
+/* Monta o histórico do topo e auto-abre a mais nova na 1ª vez */
 (function initCongrats() {
+  renderHistorico();
   const jaViu = localStorage.getItem(CONGRATS_SEEN_KEY);
   if (!jaViu) {
     setTimeout(() => openCongrats(), 900);

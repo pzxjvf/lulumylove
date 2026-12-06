@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#742b91">
+  <title>Sala de Conquistas 🏆</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --plum: #54236e;
+      --pink: #d64f87;
+      --lilac: #a86dd0;
+      --cream: #fffaf2;
+      --ink: #46304f;
+      --muted: #806d84;
+      --line: #eadced;
+      font-family: "Nunito", sans-serif;
+      color: var(--ink);
+      background: #fff8fc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 12% 0%, #ffe5ef 0, transparent 34rem),
+        radial-gradient(ellipse at 100% 30%, #eee0ff 0, transparent 32rem),
+        linear-gradient(145deg, #fff9f2, #fff6fc 55%, #f5efff);
+    }
+    button { font: inherit; cursor: pointer; }
+    .page { width: min(1120px, 100%); margin: auto; padding: 22px 26px 48px; }
+    .topline { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .back {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 58px; padding: 8px 16px;
+      border: 1px solid #e9d8ee; border-radius: 999px; color: var(--plum);
+      background: #ffffffc9; text-decoration: none; font-weight: 800; box-shadow: 0 5px 18px #643c6c12;
+    }
+    .eyebrow { color: #9c72a7; font-size: .76rem; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 20px 0 4px; color: var(--plum); font: 700 clamp(2.4rem, 6vw, 4.35rem)/1 "Dancing Script", cursive; }
+    .intro { margin: 9px 0 22px; color: var(--muted); font-size: 1.02rem; max-width: 720px; line-height: 1.6; }
+    .panel {
+      overflow: hidden; border: 1px solid #eadceb; border-radius: 25px;
+      background: #ffffffd9; box-shadow: 0 18px 50px #65326f13;
+    }
+
+    /* ---- Resumo de progresso ---- */
+    .progresso { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 22px; margin-bottom: 18px; }
+    .progresso strong { display: block; color: var(--plum); font-size: 1.15rem; }
+    .progresso span { color: var(--muted); font-size: .86rem; font-weight: 700; }
+    .bar { flex: 1 1 240px; height: 15px; border-radius: 99px; background: #f0e6f2; overflow: hidden; }
+    .bar > i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #ffd166, #ef476f, #9d4edd); transition: width .6s ease; }
+
+    /* ---- Filtros (abas) ---- */
+    .filtros { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 18px; }
+    .filtro {
+      min-height: 46px; padding: 9px 18px; border: 1px solid #e6d6ec; border-radius: 99px;
+      color: var(--plum); background: #ffffffd9; font-weight: 900; transition: transform .15s, box-shadow .15s;
+    }
+    .filtro:hover { transform: translateY(-2px); }
+    .filtro.on { color: #fff; border-color: transparent; background: linear-gradient(135deg, #bd68bf, #8648a8); box-shadow: 0 7px 18px #84489935; }
+
+    /* ---- Grade de conquistas ---- */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 16px; }
+    .card {
+      position: relative; display: grid; gap: 11px; justify-items: center; text-align: center;
+      padding: 24px 18px 20px; border: 1px solid var(--line); border-radius: 22px;
+      color: var(--ink); background: #ffffffd9; box-shadow: 0 14px 34px #65326f12;
+      transition: transform .2s, box-shadow .2s; animation: cardIn .45s ease both;
+    }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 22px 46px #65326f26; }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+
+    .medal {
+      width: 118px; height: 118px; padding: 5px; border-radius: 50%;
+      background: conic-gradient(from 200deg, #ffd166, #f4a261, #ef476f, #9d4edd, #ffd166);
+      box-shadow: 0 12px 26px #6d2f7a2e; position: relative;
+    }
+    .medal img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; background: #fff; border: 3px solid #fff; }
+
+    /* Brilho passando nas medalhas conquistadas */
+    .card:not(.trava) .medal::after {
+      content: ""; position: absolute; inset: 5px; border-radius: 50%; pointer-events: none;
+      background: linear-gradient(120deg, transparent 38%, #ffffffcc 50%, transparent 62%);
+      animation: shine 3.4s ease-in-out infinite;
+    }
+    @keyframes shine { 0%, 62% { opacity: 0; transform: translateX(-30%); } 72% { opacity: .9; } 100% { opacity: 0; transform: translateX(30%); } }
+
+    .c-nome { color: var(--plum); font-size: 1rem; font-weight: 900; }
+    .c-status { padding: 5px 13px; border-radius: 99px; font-size: .76rem; font-weight: 900; letter-spacing: .02em; }
+    .c-status.done { color: #1f7a52; background: #e3f6ec; }
+    .c-status.wait { color: #8a6a2f; background: #fbf0d8; }
+
+    /* Conquista ainda não desbloqueada */
+    .card.trava { background: #f7f4f8cc; }
+    .card.trava .medal { background: linear-gradient(135deg, #d6cfda, #b0a8b6); box-shadow: 0 10px 20px #6d2f7a14; }
+    .card.trava .medal img { filter: grayscale(1) brightness(.94); opacity: .72; }
+    .card.trava .c-nome { color: #8f8494; }
+    .cadeado {
+      position: absolute; top: 14px; right: 14px; display: grid; place-items: center;
+      width: 34px; height: 34px; border-radius: 50%; font-size: 1rem;
+      background: #ffffff; border: 1px solid #e4d9e8; box-shadow: 0 5px 14px #4d3a5529;
+    }
+
+    .empty { padding: 34px 18px; border: 1px dashed #dbc5df; border-radius: 18px; color: var(--muted); text-align: center; font-weight: 700; }
+
+    /* ---- Modal de detalhe ---- */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 900; display: none; place-items: center;
+      padding: 22px; background: #3a1f5a99; backdrop-filter: blur(6px);
+    }
+    .modal-overlay.on { display: grid; }
+    .modal {
+      position: relative; width: min(430px, 100%); text-align: center; padding: 30px 26px 26px;
+      border-radius: 26px; border: 1px solid #ecd9ee;
+      background: linear-gradient(160deg, #fffaf2, #fff2fa 50%, #f4ebff);
+      box-shadow: 0 30px 70px #3a1f5a55; animation: cardIn .35s ease both;
+    }
+    .modal.trava { background: linear-gradient(160deg, #fbf9fc, #f3f0f5 50%, #efeaf3); }
+    .modal .medal { width: 150px; height: 150px; margin: 0 auto 14px; }
+    .modal.trava .medal { background: linear-gradient(135deg, #d6cfda, #b0a8b6); }
+    .modal.trava .medal img { filter: grayscale(1) brightness(.94); opacity: .72; }
+    .modal h2 { margin: 4px 0 2px; color: var(--plum); font: 700 2rem/1.1 "Dancing Script", cursive; }
+    .modal .m-sub { margin: 0 0 12px; color: #9c72a7; font-weight: 900; font-size: .76rem; letter-spacing: .12em; text-transform: uppercase; }
+    .modal p { margin: 0 0 18px; color: var(--muted); line-height: 1.6; }
+    .modal-close {
+      position: absolute; top: 12px; right: 14px; width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid #e6d6ec; background: #fff; color: var(--plum); font-size: 1.05rem; transition: .2s;
+    }
+    .modal-close:hover { background: #ef476f; border-color: #ef476f; color: #fff; transform: rotate(90deg); }
+    .modal-btn { width: 100%; min-height: 54px; border: 0; border-radius: 16px; color: #fff; font-weight: 900; background: linear-gradient(135deg, #bd68bf, #8648a8); box-shadow: 0 8px 20px #84489935; }
+
+    footer { padding: 26px 0 0; color: #a18da4; font-size: .78rem; text-align: center; }
+
+    @media (max-width: 560px) {
+      .page { padding: 14px 13px 32px; }
+      .topline .eyebrow { font-size: .62rem; text-align: right; }
+      h1 { margin-top: 17px; }
+      .intro { font-size: .94rem; }
+      .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+      .card { padding: 18px 12px 16px; }
+      .medal { width: 96px; height: 96px; }
+      .c-nome { font-size: .9rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="natal.css">
+  <script src="natal.js" defer></script>
+</head>
+<body class="natal-claro">
+  <main class="page">
+    <div class="topline">
+      <a class="back" href="menu.html" aria-label="Voltar ao Nosso Cantinho">← Nosso Cantinho</a>
+      <span class="eyebrow">cada meta vira um troféu</span>
+    </div>
+    <h1>Sala de Conquistas <span aria-hidden="true">🏆</span></h1>
+    <p class="intro">
+      A vida da lulu contada como um jogo, cada fase vencida ganha o seu emblema. As conquistas que ainda
+      estão por vir aparecem cinzinhas, com cadeado, só esperando o próximo nível. 💜
+    </p>
+
+    <section class="panel progresso" aria-label="Progresso das conquistas">
+      <div>
+        <strong id="progTexto">0 de 0 conquistas</strong>
+        <span id="progSub">Continue a jornada 💫</span>
+      </div>
+      <div class="bar"><i id="progBar" style="width:0%"></i></div>
+    </section>
+
+    <div class="filtros" role="tablist" aria-label="Filtrar conquistas">
+      <button class="filtro on" data-filtro="todas" type="button">✨ Todas</button>
+      <button class="filtro" data-filtro="ok" type="button">✅ Conquistadas</button>
+      <button class="filtro" data-filtro="wait" type="button">⏳ Em progresso</button>
+    </div>
+
+    <div class="grid" id="grid" aria-live="polite"></div>
+
+    <footer>Os emblemas são as metas da Lulu, as conquistadas já brilham, as outras só esperam a vez. 💜</footer>
+  </main>
+
+  <div class="modal-overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalNome">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Fechar">✕</button>
+      <span class="medal"><img id="modalImg" src="" alt=""></span>
+      <div class="m-sub" id="modalSub"></div>
+      <h2 id="modalNome"></h2>
+      <p id="modalTexto"></p>
+      <button class="modal-btn" id="modalOk" type="button">💜 Fechar</button>
+    </div>
+  </div>
+
+  <script>
+  /* =========================================================
+     🏆 CONQUISTAS DA LULU
+     status: "unlocked" = já conquistada | "locked" = em progresso
+     ========================================================= */
+  const CONQUISTAS = [
+    {
+      id: "ensino-medio",
+      img: "img/conquistas/ensino-medio.jpg",
+      emoji: "🎒",
+      titulo: "Ensino Médio",
+      sub: "Concluído",
+      status: "unlocked",
+      texto: "A base de tudo. lulu concluiu o Ensino Médio e começou a desenhar o caminho que a trouxe até aqui."
+    },
+    {
+      id: "formacao",
+      img: "img/conquistas/formacao.jpg",
+      emoji: "🎓",
+      titulo: "Formatura",
+      sub: "Conquistada",
+      status: "locked",
+      texto: "Aquele dia de beca, sorriso e orgulho. a formatura que coroou a conclusão do Ensino Médio."
+    },
+    {
+      id: "tcc",
+      img: "img/conquistas/tcc.jpg",
+      emoji: "📚",
+      titulo: "TCC",
+      sub: "Apresentado",
+      status: "unlocked",
+      texto: "Apresentou e arrasou no Trabalho de Conclusão de Curso! Horas de estudo viraram uma apresentação de dar orgulho."
+    },
+    {
+      id: "enem",
+      img: "img/conquistas/enem.jpg",
+      emoji: "📝",
+      titulo: "ENEM",
+      sub: "Feito valendo",
+      status: "unlocked",
+      texto: "Encarou o ENEM valendo! Uma prova gigante. e ela foi lá e fez, com coragem."
+    },
+    {
+      id: "psicologia",
+      img: "img/conquistas/psicologia.jpg",
+      emoji: "🧠",
+      titulo: "Psicologia",
+      sub: "Em progresso",
+      status: "locked",
+      texto: "Aprovação no curso de Psicologia, a próxima grande conquista. Já está a caminho, falta pouco para começar."
+    },
+    {
+      id: "crp",
+      img: "img/conquistas/crp.jpg",
+      emoji: "📜",
+      titulo: "CRP",
+      sub: "Em progresso",
+      status: "locked",
+      texto: "O registro no Conselho Regional de Psicologia, o dia em que lulu vira oficialmente psicóloga."
+    }
+  ];
+
+  const grid = document.getElementById("grid");
+  const overlay = document.getElementById("overlay");
+  const modal = document.getElementById("modal");
+  let filtroAtual = "todas";
+
+  function cardHTML(c) {
+    const locked = c.status === "locked";
+    return `
+      <button class="card ${locked ? "trava" : ""}" data-id="${c.id}" type="button" aria-label="${c.titulo}">
+        ${locked ? '<span class="cadeado" aria-hidden="true">🔒</span>' : ""}
+        <span class="medal"><img src="${c.img}" alt="Emblema: ${c.titulo}" loading="lazy"></span>
+        <span class="c-nome">${c.emoji} ${c.titulo}</span>
+        <span class="c-status ${locked ? "wait" : "done"}">${locked ? "⏳ Em progresso" : "✓ Conquistada"}</span>
+      </button>`;
+  }
+
+  function render() {
+    const lista = CONQUISTAS.filter(c =>
+      filtroAtual === "todas" ? true : filtroAtual === "ok" ? c.status === "unlocked" : c.status === "locked"
+    );
+    grid.innerHTML = lista.length
+      ? lista.map(cardHTML).join("")
+      : '<div class="empty">Nada por aqui nesse filtro (ainda) 💫</div>';
+    grid.querySelectorAll(".card").forEach(el =>
+      el.addEventListener("click", () => abrirModal(el.dataset.id))
+    );
+  }
+
+  function atualizaProgresso() {
+    const total = CONQUISTAS.length;
+    const feitas = CONQUISTAS.filter(c => c.status === "unlocked").length;
+    document.getElementById("progTexto").textContent = `${feitas} de ${total} conquistas`;
+    document.getElementById("progSub").textContent =
+      feitas === total ? "Todas desbloqueadas! 🥳" : "Continue a jornada 💫";
+    document.getElementById("progBar").style.width = Math.round((feitas / total) * 100) + "%";
+  }
+
+  function abrirModal(id) {
+    const c = CONQUISTAS.find(x => x.id === id);
+    if (!c) return;
+    const locked = c.status === "locked";
+    modal.classList.toggle("trava", locked);
+    document.getElementById("modalImg").src = c.img;
+    document.getElementById("modalImg").alt = "Emblema: " + c.titulo;
+    document.getElementById("modalSub").textContent = (locked ? "⏳ " : "✓ ") + c.sub;
+    document.getElementById("modalNome").textContent = c.emoji + " " + c.titulo;
+    document.getElementById("modalTexto").textContent = c.texto;
+    overlay.classList.add("on");
+    document.body.style.overflow = "hidden";
+  }
+
+  function fecharModal() {
+    overlay.classList.remove("on");
+    document.body.style.overflow = "";
+  }
+
+  document.querySelectorAll(".filtro").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filtro").forEach(b => b.classList.remove("on"));
+      btn.classList.add("on");
+      filtroAtual = btn.dataset.filtro;
+      render();
+    });
+  });
+
+  document.getElementById("modalClose").addEventListener("click", fecharModal);
+  document.getElementById("modalOk").addEventListener("click", fecharModal);
+  overlay.addEventListener("click", e => { if (e.target === overlay) fecharModal(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") fecharModal(); });
+
+  atualizaProgresso();
+  render();
+  </script>
+</body>
+</html>
