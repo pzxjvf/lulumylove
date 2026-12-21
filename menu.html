@@ -687,6 +687,85 @@
         .container { min-height: auto; padding-top: 8px; }
         .historico { padding: 12px; }
     }
+
+    /* ====== 🦽 Bonequinha mascote do Cantinho ====== */
+    .mascote {
+        position: fixed;
+        left: 14px;
+        bottom: 6px;
+        z-index: 15000;
+        width: 120px;
+        height: 150px;
+        pointer-events: none;              /* não atrapalha nenhum clique */
+        transform-origin: bottom center;
+        animation: bonecaBob 3.4s ease-in-out infinite;
+        filter: drop-shadow(0 12px 16px rgba(40, 0, 60, 0.35));
+    }
+    @keyframes bonecaBob {
+        0%, 100% { transform: translateY(0); }
+        50%      { transform: translateY(-5px); }
+    }
+    .mascote svg { width: 100%; height: 100%; overflow: visible; display: block; }
+
+    /* rodinhas girando devagar */
+    .mascote .roda { transform-box: fill-box; transform-origin: center; animation: rodaGira 7s linear infinite; }
+    @keyframes rodaGira { to { transform: rotate(360deg); } }
+
+    /* aceno do braço quando ela te cumprimenta */
+    .mascote .braco-ola { transform-box: fill-box; transform-origin: 50% 0%; }
+    .mascote.ola .braco-ola { animation: aceno .6s ease-in-out 3; }
+    @keyframes aceno {
+        0%, 100% { transform: rotate(0deg); }
+        50%      { transform: rotate(-60deg); }
+    }
+
+    /* comemoração ao abrir um cantinho */
+    .mascote.festeja { animation: bonecaPula .5s ease-in-out 2; }
+    @keyframes bonecaPula {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        42%      { transform: translateY(-14px) rotate(-4deg); }
+    }
+
+    /* balãozinho de fala */
+    .balao {
+        position: fixed;
+        left: 150px;
+        bottom: 86px;
+        z-index: 15001;
+        max-width: min(240px, 60vw);
+        padding: 11px 15px;
+        border-radius: 18px 18px 18px 5px;
+        background: #fffdf8;
+        color: #4a2350;
+        font-family: "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: .9rem;
+        line-height: 1.35;
+        border: 2px solid #ffd166;
+        box-shadow: 0 12px 30px rgba(40, 0, 60, 0.35);
+        pointer-events: none;
+        opacity: 0;
+        transform: translateY(8px) scale(.92);
+        transform-origin: left bottom;
+        transition: opacity .22s ease, transform .22s ease;
+    }
+    .balao.on { opacity: 1; transform: translateY(0) scale(1); }
+    .balao::after {
+        content: "";
+        position: absolute;
+        left: -9px;
+        bottom: 10px;
+        border: 8px solid transparent;
+        border-right-color: #ffd166;
+    }
+
+    @media (max-width: 600px) {
+        .mascote { width: 112px; height: 101px; left: 6px; bottom: 4px; }
+        .balao { left: 118px; bottom: 60px; font-size: .82rem; padding: 9px 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .mascote, .mascote .roda, .mascote.ola .braco-ola, .mascote.festeja { animation: none !important; }
+    }
 </style>
 <link rel="stylesheet" href="natal.css">
 <script src="natal.js" defer></script>
@@ -1368,6 +1447,212 @@ document.getElementById("congratsOverlay").addEventListener("click", function(e)
   if (!jaViu) {
     setTimeout(() => openCongrats(), 900);
   }
+})();
+</script>
+
+<!-- 🦽 Bonequinha do Cantinho (mascote que reage) -->
+<div class="mascote" id="mascote" aria-hidden="true">
+  <svg viewBox="0 0 150 168">
+    <!-- ===== cadeira de rodas, vista de frente ===== -->
+
+    <!-- roda grande esquerda (de lado, vista fina) -->
+    <g>
+      <ellipse cx="26" cy="116" rx="16" ry="34" fill="none" stroke="#b9b3c4" stroke-width="3"/>  <!-- aro de empurrar -->
+      <ellipse cx="26" cy="116" rx="12" ry="31" fill="none" stroke="#2f2b38" stroke-width="7"/>  <!-- pneu -->
+      <line x1="26" y1="91" x2="26" y2="141" stroke="#cfc9d6" stroke-width="1.6"/>
+      <ellipse cx="26" cy="116" rx="3" ry="7" fill="#8a8698"/>
+    </g>
+
+    <!-- roda grande direita (de lado, vista fina) -->
+    <g>
+      <ellipse cx="124" cy="116" rx="16" ry="34" fill="none" stroke="#b9b3c4" stroke-width="3"/>
+      <ellipse cx="124" cy="116" rx="12" ry="31" fill="none" stroke="#2f2b38" stroke-width="7"/>
+      <line x1="124" y1="91" x2="124" y2="141" stroke="#cfc9d6" stroke-width="1.6"/>
+      <ellipse cx="124" cy="116" rx="3" ry="7" fill="#8a8698"/>
+    </g>
+
+    <!-- estrutura: encosto, assento e apoios de braço -->
+    <rect x="46" y="56" width="58" height="52" rx="14" fill="#6d3a9e"/>
+    <rect x="42" y="100" width="66" height="16" rx="8" fill="#7b2cbf"/>
+    <rect x="24" y="88" width="22" height="8" rx="4" fill="#9d4edd"/>
+    <rect x="104" y="88" width="22" height="8" rx="4" fill="#9d4edd"/>
+    <line x1="30" y1="96" x2="34" y2="104" stroke="#7b2cbf" stroke-width="5" stroke-linecap="round"/>
+    <line x1="120" y1="96" x2="116" y2="104" stroke="#7b2cbf" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- rodinhas dianteiras -->
+    <line x1="63" y1="132" x2="63" y2="146" stroke="#7b2cbf" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="63" cy="152" r="8" fill="#8a8698" stroke="#4a4656" stroke-width="3"/>
+    <line x1="87" y1="132" x2="87" y2="146" stroke="#7b2cbf" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="87" cy="152" r="8" fill="#8a8698" stroke="#4a4656" stroke-width="3"/>
+
+    <!-- descanso dos pés -->
+    <rect x="50" y="139" width="50" height="9" rx="4.5" fill="#7b2cbf"/>
+
+    <!-- cabelo comprido (atrás, sobre os ombros) -->
+    <ellipse cx="75" cy="70" rx="24" ry="38" fill="#3f261a"/>
+
+    <!-- tronco / blusa verde -->
+    <rect x="70" y="64" width="10" height="12" fill="#f7d0b0"/>
+    <path d="M57 82 q0 -12 18 -12 q18 0 18 12 l2 30 q-20 7 -40 0 z" fill="#2e9e5b"/>
+    <path d="M63 76 q12 -7 24 0" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="58" y1="85" x2="56" y2="109" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="92" y1="85" x2="94" y2="109" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+
+    <!-- cabelo da frente + cabeça -->
+    <circle cx="75" cy="50" r="19" fill="#f7d0b0"/>
+    <path d="M56 47 q-1 -25 19 -25 q20 0 19 25 q-7 -13 -19 -13 q-8 0 -12 5 q4 3 5 8 q-7 -6 -12 0 z" fill="#3f261a"/>
+
+    <!-- rosto -->
+    <circle cx="68" cy="52" r="2.6" fill="#33241a"/>
+    <circle cx="82" cy="52" r="2.6" fill="#33241a"/>
+    <circle cx="68.8" cy="51.2" r="0.9" fill="#ffffff"/>
+    <circle cx="82.8" cy="51.2" r="0.9" fill="#ffffff"/>
+    <ellipse cx="62" cy="58" rx="4" ry="2.6" fill="#f0a9b8" opacity="0.85"/>
+    <ellipse cx="88" cy="58" rx="4" ry="2.6" fill="#f0a9b8" opacity="0.85"/>
+    <path d="M70 60 q5 5 10 0" fill="none" stroke="#9c4a5c" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- pernas e pés -->
+    <line x1="69" y1="112" x2="67" y2="137" stroke="#f7d0b0" stroke-width="11" stroke-linecap="round"/>
+    <line x1="81" y1="112" x2="83" y2="137" stroke="#f7d0b0" stroke-width="11" stroke-linecap="round"/>
+    <ellipse cx="67" cy="139" rx="8" ry="5" fill="#e2d3f2"/>
+    <ellipse cx="83" cy="139" rx="8" ry="5" fill="#e2d3f2"/>
+
+    <!-- braço apoiado na roda -->
+    <line x1="91" y1="84" x2="107" y2="102" stroke="#f7d0b0" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="108" cy="104" r="6" fill="#f7d0b0"/>
+
+    <!-- braço que acena -->
+    <g class="braco-ola">
+      <line x1="59" y1="84" x2="45" y2="62" stroke="#f7d0b0" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="44" cy="60" r="6" fill="#f7d0b0"/>
+    </g>
+  </svg>
+</div>
+<div class="balao" id="balao" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   🦽 Bonequinha do Cantinho — mascote que reage
+   - cumprimenta ao chegar
+   - fala algo carinhoso ao passar o mouse / tocar num card
+   - comemora (pulinho + som) ao abrir um cantinho
+   ========================================================= */
+(function () {
+  const mascote = document.getElementById("mascote");
+  const balao = document.getElementById("balao");
+  if (!mascote || !balao) return;
+
+  /* ---- Frases por cantinho ---- */
+  const FRASES = {
+    "Memórias": "Nossas memórias 📸💜",
+    "Cartinhas": "Tem cartinha pra ti 💌",
+    "Músicas": "Bora ouvir uma? 🎧",
+    "Quiz": "Du vido tu acertar! 💎",
+    "Jogos": "Vamos jogar? 🎮",
+    "Loja": "Gastar corações? 🛒",
+    "Presentes": "Um mimo pra ti 💝",
+    "Vale": "Resgata um vale! 🎁",
+    "Nosso Livro": "Nossa história 📖",
+    "Conquistas": "Olha o que tu venceu 🏆",
+    "Meu Dinheiro": "As economias tão lindinhas 💰",
+    "Lista da lulu": "O que eu quero? 💖"
+  };
+  const OCIOSAS = [
+    "Oi, amor! 💜",
+    "Tô aqui no cantinho, ó 🦽",
+    "Vem cá, tem novidade! ✨",
+    "Escolhe um cantinho 🫶",
+    "Tô feliz que tu veio 🥰"
+  ];
+
+  /* ---- Som suave (WebAudio, sem arquivo) ---- */
+  let ctx = null;
+  function audio() {
+    if (ctx === null) {
+      try { ctx = new (window.AudioContext || window.webkitAudioContext)(); }
+      catch (e) { ctx = false; }
+    }
+    return ctx || null;
+  }
+  function blip(freq, dur, type, vol) {
+    const c = audio(); if (!c) return;
+    if (c.state === "suspended") c.resume();
+    const osc = c.createOscillator(), g = c.createGain();
+    osc.type = type; osc.frequency.value = freq;
+    osc.connect(g); g.connect(c.destination);
+    const t = c.currentTime;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.start(t); osc.stop(t + dur + 0.02);
+  }
+  function tocar(tipo) {
+    if (tipo === "abrir") {
+      blip(660, 0.16, "triangle", 0.12);
+      setTimeout(() => blip(990, 0.22, "triangle", 0.1), 90);
+    } else if (tipo === "hover") {
+      blip(540, 0.07, "sine", 0.045);
+    } else {
+      blip(620, 0.1, "sine", 0.07);
+    }
+  }
+
+  /* ---- Balãozinho de fala ---- */
+  let balaoTimer = null;
+  function fala(texto, ms) {
+    balao.textContent = texto;
+    balao.classList.add("on");
+    clearTimeout(balaoTimer);
+    balaoTimer = setTimeout(() => balao.classList.remove("on"), ms || 2200);
+  }
+  function festeja() {
+    mascote.classList.add("festeja");
+    setTimeout(() => mascote.classList.remove("festeja"), 1100);
+  }
+  function acena() {
+    mascote.classList.add("ola");
+    setTimeout(() => mascote.classList.remove("ola"), 1900);
+  }
+
+  function fraseDoCard(card) {
+    const label = card.querySelector("span");
+    const txt = label ? label.textContent.trim() : "";
+    return FRASES[txt] || "Vem comigo! 💜";
+  }
+
+  /* ---- Reage ao passar o mouse/dedo nos cards ---- */
+  let ultimoCard = null;
+  document.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("mouseenter", () => {
+      ultimoCard = card;
+      fala(fraseDoCard(card), 1700);
+      tocar("hover");
+    });
+    card.addEventListener("pointerdown", () => { ultimoCard = card; }, { passive: true });
+  });
+
+  /* ---- Ao abrir um cantinho: comemora + som e só então navega ---- */
+  const navegar = window.openPage;
+  window.openPage = function (page) {
+    const card = ultimoCard;
+    festeja();
+    tocar("abrir");
+    fala(card ? fraseDoCard(card) : "Vem cá! 💜", 800);
+    setTimeout(() => navegar(page), 260);
+  };
+
+  /* ---- Boas-vindas ---- */
+  setTimeout(() => {
+    acena();
+    fala("Oi, amor! Bem-vinda ao nosso cantinho 🦽💜", 3400);
+  }, 1100);
+
+  /* ---- Fala ociosa de vez em quando ---- */
+  setInterval(() => {
+    if (document.hidden) return;
+    if (balao.classList.contains("on")) return;
+    if (Math.random() < 0.34) fala(OCIOSAS[Math.floor(Math.random() * OCIOSAS.length)], 2600);
+  }, 14000);
 })();
 </script>
 
